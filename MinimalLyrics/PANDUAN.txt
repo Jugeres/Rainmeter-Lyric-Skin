@@ -1,0 +1,125 @@
+MINIMALLYRICS v3 — Widget lirik YouTube untuk Rainmeter
+========================================================
+
+CARA PAKAI
+----------
+1. Ekstensi Chrome "WebNowPlaying" harus aktif (sudah terpasang di laptop ini).
+   Adapter "Rainmeter" harus ENABLED di pengaturan ekstensi (port 8974).
+2. Putar lagu di YouTube / YouTube Music. Widget langsung memperbarui lirik.
+3. Widget bisa di-drag. Refresh: klik kanan skin -> Refresh skin.
+
+TAMPILAN
+--------
+- 3 baris: lirik sebelumnya (redup) / aktif (terang) / berikutnya (redup).
+- Baris aktif punya "karaoke fill": warna mengisi dari kiri ke kanan sampai
+  lirik baris itu habis, lalu berganti ke baris berikutnya.
+- Saat ganti baris ada animasi scroll + easing ~220ms (tidak kaku).
+- Lirik panjang dibungkus ke beberapa baris, tidak dipotong jadi "...".
+  Default maksimal 2 baris per meter; bisa diatur 1-4 lewat klik kanan ->
+  "Batas baris lirik (1-4)..." atau variabel LyricWrapLines.
+- Label kecil "plain · auto" = lirik tanpa timestamp, discroll otomatis
+  berdasarkan progres lagu. "not found" = benar-benar tidak ada.
+
+DUA VARIAN TAMPILAN
+-------------------
+Ada 2 versi tampilan yang bisa dipilih:
+- Fill  : baris aktif diisi warna dari kiri ke kanan (karaoke gradient).
+- Normal: baris aktif polos, tanpa efek isi.
+Cara ganti: klik kanan skin -> Variant: Normal / Variant: Fill.
+Bisa juga saat mouse di widget, klik tombol N (Normal) atau F (Fill).
+Pilihan disimpan di MinimalLyrics.ini -> LyricVariant, lalu skin refresh.
+
+HOVER UI (muncul saat mouse masuk ke widget)
+---------------------------------------------
+Baris bawah akan muncul saat mouse berada di widget:
+- 6 swatch warna: klik untuk langsung ganti warna fill karaoke.
+- S / M / B / V: preset Small / Sedang / Big / Vertikal.
+  Vertikal = widget sempit untuk sisi layar, teks tetap horizontal.
+- Custom...: input lebar, font aktif, font samping (3 dialog berurutan).
+- W- / W+: mengubah lebar 20px.
+- A- / A+: mengubah ukuran font.
+- N / F: ganti varian Normal / Fill (tombol aktif menyala biru).
+- Handle kecil di kanan bawah: scroll mouse untuk mengubah lebar.
+
+Catatan: Rainmeter tidak mendukung drag-handle mulus ala resize window untuk
+skin biasa, maka yang dipakai adalah scroll-handle + tombol +/- (stabil).
+
+KLIK KANAN -> Custom skin actions
+---------------------------------
+- Warna fill karaoke...     : warna isi baris aktif
+- Warna teks aktif...       : warna dasar teks aktif
+- Warna teks samping...     : warna baris sebelumnya/berikutnya
+- Ukuran font aktif...      : angka, mis. 21
+- Ukuran font samping...    : angka, mis. 13
+- Lebar widget...           : angka piksel, mis. 560
+- Offset lirik...           : detik, boleh negatif, mis. -0.5
+- Preset: Kecil / Sedang / Besar / Vertikal
+- Posisi: tengah            : pindahkan widget ke tengah layar
+- Reset default             : kembalikan semua warna/ukuran/offset
+- Buka panduan              : buka file ini
+- Batas baris lirik (1-4)...: jumlah baris sebelum lirik dipotong
+
+Format warna: R,G,B atau R,G,B,A. Contoh: 255,196,92,255 atau # tidak dipakai.
+Input memakai dialog InputText bawaan Rainmeter; cukup ketik lalu Enter.
+Perubahan langsung ditulis ke MinimalLyrics.ini dan skin di-refresh.
+
+SUMBER LIRIK (berurutan)
+------------------------
+0. Koreksi lokal : beberapa lagu punya override teks di @Resources\lyrics.lua
+   (mis. "One Night" - Them & I mengikuti transkrip Genius, timing tetap
+   memakai LRC yang benar). Override dicek paling awal, sebelum request API.
+1. LRCLIB synced  : /api/get (dengan durasi) -> tanpa durasi -> /api/search.
+   Kandidat dipilih dengan skor: ada syncedLyrics > durasi terdekat > nama
+   judul cocok > artis cocok. Artis diberi bobot besar agar judul umum
+   seperti "One Night" tidak salah pilih lagu.
+2. LRCLIB plain   : dipakai bila tidak ada synced (auto-scroll + fill perkiraan).
+3. lyrics.ovh     : fallback plain bila LRCLIB tidak punya lirik sama sekali.
+4. YouTube scrape : cari video dari judul, lalu ambil bagian "Lyrics:" dari
+   deskripsi video. Ini last resort bila API gagal.
+Nama channel YouTube seperti "Them & I - Topic" / "X - VEVO" dibersihkan
+menjadi nama artis ("Them & I" / "X") sebelum pencarian.
+Semua hasil di-cache per lagu, jadi tidak request berulang.
+
+PENGATURAN LANGSUNG DI .INI
+---------------------------
+[Variables]:
+  LyricOffset=0     Geser sinkronisasi (detik, desimal, boleh negatif).
+  LyricVariant=Fill Fill / Normal (karaoke fill aktif atau tidak).
+  LyricWrapLines=2  Maksimal baris per meter sebelum dipotong (1-4).
+  SkinW=560         Lebar area teks.
+  SkinPad=6         Margin dalam.
+  FontSizeSide=13   Ukuran font baris samping.
+  FontSizeActive=21 Ukuran font baris aktif.
+  FillColor=255,196,92,255
+  ActiveColor=255,255,255,250
+  SideColor=255,255,255,100
+  BadgeColor=255,255,255,45
+
+Tinggi widget dihitung otomatis dari margin + ukuran font, jadi preset/ukuran
+font baru tidak perlu mengatur tinggi manual.
+
+Font: Inter (dibundel di @Resources\Fonts, lisensi OFL). Rainmeter memuatnya
+otomatis; tidak perlu install font ke Windows.
+
+CATATAN
+-------
+- Update skin 50ms untuk transisi halus; posisi lagu di-interpolasi di antara
+  update plugin (~1 detik) supaya lirik plain bergerak mulus, bukan melompat.
+- Karaoke fill memakai GradientColor D2D sehingga transisinya halus per piksel,
+  bukan per karakter. Akurat untuk lirik synced per baris; untuk lirik plain
+  bersifat perkiraan proporsional.
+- Pencarian sudah menangani judul khas YouTube: "[Official Video]",
+  "(Lyrics)", "Official Audio", "feat.", pemisah - / – — / |, dll.
+- Info versi seperti (Live), (Acoustic), (Remix) tetap ikut membantu
+  pencocokan, tidak dibuang mentah-mentah.
+
+TROUBLESHOOTING
+---------------
+- "Menunggu lagu di YouTube..." -> ekstensi WebNowPlaying tidak aktif / tab
+  YouTube tidak diputar / adapter Rainmeter disabled.
+- "♪ lirik tidak ditemukan" -> semua sumber gagal. Coba judul video dengan
+  format "Artis - Judul".
+- Lirik plain terasa cepat/lambat -> atur Offset lewat klik kanan.
+- Lirik salah lagu -> tambahkan nama artis yang benar di judul video, refresh.
+- Dialog input tidak muncul -> klik kanan di area teks widget (bukan di
+  transparan di luar area), lalu pilih menu yang diinginkan.

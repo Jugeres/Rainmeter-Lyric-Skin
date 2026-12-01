@@ -3,3 +3,4 @@ Desktop.ini
 *.log
 *.tmp
 .playwright-cli/
+MinimalLyrics/@Resources/api_response.txt

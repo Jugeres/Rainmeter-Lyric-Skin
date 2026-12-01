@@ -31,6 +31,11 @@ Minimalist YouTube lyrics widget for Rainmeter. Metadata comes from Chrome via
 
 > The plugin DLL is intentionally not included in this repository.
 
+> `@Resources/lyrics.lua` is saved as **UTF-16 LE with BOM**. Rainmeter 4.5
+> needs this encoding to handle Unicode lyrics correctly; the skin reads the
+> raw UTF-8 response from `api_response.txt` because `GetStringValue()` turns
+> non-ASCII text into `?` in Lua. Do not re-save the script as UTF-8.
+
 ## Configuration
 
 Right-click the skin for **Custom skin actions**, or hover over the widget:

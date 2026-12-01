@@ -123,3 +123,8 @@ TROUBLESHOOTING
 - Lirik salah lagu -> tambahkan nama artis yang benar di judul video, refresh.
 - Dialog input tidak muncul -> klik kanan di area teks widget (bukan di
   transparan di luar area), lalu pilih menu yang diinginkan.
+- Lirik keluar "?????????" pada lagu beraksara non-Latin (mis. Cyrillic):
+  Rainmeter 4.5 mengubah karakter non-ASCII jadi "?" saat nilai WebParser
+  dibaca dari Lua. Widget sekarang membaca response asli UTF-8 dari file
+  @Resources\api_response.txt (ditulis WebParser Debug2File). Jangan simpan
+  ulang lyrics.lua sebagai UTF-8 — file harus tetap UTF-16 LE (BOM).

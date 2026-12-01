@@ -13,6 +13,7 @@ Minimalist YouTube lyrics widget for Rainmeter. Metadata comes from Chrome via
 - Long lyrics wrap instead of being cut with `...` (configurable 1–4 lines).
 - Fallback chain: local Genius correction → LRCLIB synced → LRCLIB plain →
   `lyrics.ovh` → YouTube description scrape.
+- Per-song disk cache (survives Rainmeter refresh) and per-song timing offset.
 - Hover UI for colors, presets (Small / Medium / Big / Vertical), font sizes,
   width, scroll resize handle, and variant switch.
 - Inter font is bundled under `@Resources/Fonts` (SIL Open Font License).

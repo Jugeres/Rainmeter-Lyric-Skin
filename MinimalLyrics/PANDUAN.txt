@@ -112,6 +112,12 @@ CATATAN
   "(Lyrics)", "Official Audio", "feat.", pemisah - / – — / |, dll.
 - Info versi seperti (Live), (Acoustic), (Remix) tetap ikut membantu
   pencocokan, tidak dibuang mentah-mentah.
+- Lirik disimpan ke disk per lagu di @Resources\cache_*.txt. Refresh Rainmeter
+  tidak menghilangkan cache, jadi request LRCLIB lebih sedikit.
+- Offset kini disimpan per lagu. Klik kanan -> "Offset lagu ini: -0.5 detik"
+  / "+0.5 detik" untuk geser sinkronisasi lagu yang sedang diputar, atau
+  "Reset offset lagu ini". Menu "Muat ulang lirik lagu ini" menghapus cache
+  lagu tersebut dan mengambil ulang dari sumber.
 
 TROUBLESHOOTING
 ---------------
